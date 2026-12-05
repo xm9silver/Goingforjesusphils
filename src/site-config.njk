@@ -1,0 +1,8 @@
+---
+permalink: /js/site-config.js
+eleventyExcludeFromCollections: true
+---
+window.GFJ_SITE = {
+  youtubeId: {{ site.youtubeId | js | safe }},
+  youtubeType: {{ site.youtubeType | js | safe }}
+};

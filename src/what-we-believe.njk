@@ -1,0 +1,29 @@
+---js
+{
+  layout: "layouts/base.njk",
+  permalink: "/what-we-believe.html",
+  eleventyComputed: {
+    seoTitle: (data) => (data.belief ? data.belief.seoTitle : undefined),
+    title: (data) => (data.belief ? data.belief.title : undefined),
+    description: (data) => (data.belief ? data.belief.description : "")
+  }
+}
+---
+<main id="main">
+  <div class="page-hero">
+    <h1>{{ belief.title }}</h1>
+  </div>
+  <div class="wrap belief">
+    <h2>{{ belief.aboutHeading }}</h2>
+    {{ belief.aboutBody | markdown | safe }}
+    <div class="placeholder" role="note">
+      <p><span class="tag">Placeholder</span> {{ belief.schoolNote }}</p>
+    </div>
+    <p>{{ belief.faithNote | markdownInline | safe }}</p>
+    <h2>{{ belief.beliefHeading }}</h2>
+    {% for section in belief.sections %}
+    <h3>{{ section.heading }}</h3>
+    <p>{{ section.text | markdownInline | refs | safe }}</p>
+    {% endfor %}
+  </div>
+</main>

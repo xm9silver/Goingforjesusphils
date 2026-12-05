@@ -1,0 +1,32 @@
+---js
+{
+  layout: "layouts/base.njk",
+  permalink: "/our-churches.html",
+  eleventyComputed: {
+    seoTitle: (data) => (data.churchesPage ? data.churchesPage.seoTitle : undefined),
+    title: (data) => (data.churchesPage ? data.churchesPage.title : undefined),
+    description: (data) => (data.churchesPage ? data.churchesPage.description : "")
+  }
+}
+---
+<main id="main">
+  <div class="page-hero">
+    <h1>{{ churchesPage.title }}</h1>
+  </div>
+  <div class="wrap">
+    <p>{{ churchesPage.intro }}</p>
+    {% for group in churches | groupChurches %}
+    <section class="region">
+      <h2>{{ group.region }}</h2>
+      <ol class="churches" start="{{ group.start }}">
+        {% for church in group.items %}
+        <li><span class="church-num">{{ church.number }}</span><div><p>{{ church.name }}</p><p class="church-pastor">{{ church.pastor }}</p></div></li>
+        {% endfor %}
+      </ol>
+    </section>
+    {% endfor %}
+    <div class="placeholder" role="note">
+      <p><span class="tag">Placeholder</span> {{ churchesPage.serviceTimesNote }}</p>
+    </div>
+  </div>
+</main>

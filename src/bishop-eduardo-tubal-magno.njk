@@ -1,0 +1,30 @@
+---js
+{
+  layout: "layouts/base.njk",
+  permalink: "/bishop-eduardo-tubal-magno.html",
+  eleventyComputed: {
+    seoTitle: (data) => (data.bishop ? data.bishop.seoTitle : undefined),
+    title: (data) => (data.bishop ? data.bishop.title : undefined),
+    description: (data) => (data.bishop ? data.bishop.description : "")
+  }
+}
+---
+<main id="main">
+  <div class="page-hero">
+    <h1>{{ bishop.title }}</h1>
+    <p class="lede">{{ bishop.role }}</p>
+  </div>
+  <div class="wrap">
+    {% if bishop.photo %}
+    <figure class="founders-portrait">
+      <img src="{{ bishop.photo }}" alt="{{ bishop.title }}">
+    </figure>
+    {% else %}
+    <div class="photo-slot" role="img" aria-label="Placeholder for a portrait of {{ bishop.title }}">
+      <p><span class="tag">Placeholder</span></p>
+      <p>{{ bishop.photoNote }}</p>
+    </div>
+    {% endif %}
+    <p>{{ bishop.story | markdownInline | safe }}</p>
+  </div>
+</main>

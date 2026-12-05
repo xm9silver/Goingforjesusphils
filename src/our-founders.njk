@@ -1,0 +1,33 @@
+---js
+{
+  layout: "layouts/base.njk",
+  permalink: "/our-founders.html",
+  eleventyComputed: {
+    seoTitle: (data) => (data.founders ? data.founders.seoTitle : undefined),
+    title: (data) => (data.founders ? data.founders.title : undefined),
+    description: (data) => (data.founders ? data.founders.description : "")
+  }
+}
+---
+<main id="main">
+  <div class="page-hero">
+    <h1>{{ founders.title }}</h1>
+  </div>
+  <div class="wrap-wide">
+    <figure class="founders-portrait">
+      <img src="{{ founders.portrait }}" alt="{{ founders.portraitAlt }}">
+      <figcaption>{{ founders.portraitCaption }}</figcaption>
+    </figure>
+    <div class="prose">
+      {{ founders.story | markdown | safe }}
+    </div>
+    <div class="family-grid">
+      {% for photo in founders.family %}
+      <figure>
+        <img class="{{ photo.crop }}" src="{{ photo.image }}" alt="{{ photo.alt or photo.caption }}">
+        <figcaption>{{ photo.caption }}</figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
+</main>

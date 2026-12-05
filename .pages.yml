@@ -1,0 +1,535 @@
+media:
+  input: src/images
+  output: /images
+  categories: [image]
+  extensions: [jpg, jpeg, png, webp, gif]
+  rename: safe
+
+settings:
+  content:
+    merge: true
+
+content:
+  - name: pages
+    label: Pages
+    type: group
+    items:
+      - name: home
+        label: Home
+        type: file
+        path: src/_data/home.yml
+        operations:
+          delete: false
+        fields:
+          - name: kicker
+            label: Small line above the title
+            type: string
+          - name: title
+            label: Main title
+            type: string
+          - name: welcome
+            label: Welcome paragraph
+            type: text
+          - name: stats
+            label: Three numbers under the welcome
+            type: object
+            list: true
+            fields:
+              - name: value
+                label: Big number or words
+                type: string
+              - name: label
+                label: Small label
+                type: string
+          - name: story
+            label: Home story
+            type: rich-text
+            description: The paragraphs under the numbers. You can use bold and links.
+          - name: gathering
+            label: Coming together note
+            type: rich-text
+          - name: heroButtons
+            label: Buttons on the dark banner
+            type: object
+            list: true
+            fields:
+              - name: label
+                type: string
+              - name: url
+                label: Link
+                type: string
+                description: A page on this site, such as /give.html, or a full https link.
+              - name: style
+                label: Color
+                type: select
+                options:
+                  values:
+                    - { value: light, label: White }
+                    - { value: gold, label: Gold }
+                    - { value: ghost, label: Outline }
+                    - { value: dark, label: Dark }
+          - name: lowerButtons
+            label: Buttons under the story
+            type: object
+            list: true
+            fields:
+              - name: label
+                type: string
+              - name: url
+                label: Link
+                type: string
+              - name: style
+                label: Color
+                type: select
+                options:
+                  values:
+                    - { value: dark, label: Dark }
+                    - { value: gold, label: Gold }
+                    - { value: light, label: White }
+          - name: worshipTitle
+            label: Worship heading
+            type: string
+          - name: worshipIntro
+            label: Worship introduction
+            type: rich-text
+          - name: seoTitle
+            label: Name in the browser tab
+            type: string
+          - name: description
+            label: Short description for search
+            type: text
+
+      - name: belief
+        label: About and What We Believe
+        type: file
+        path: src/_data/belief.yml
+        operations:
+          delete: false
+        fields:
+          - name: title
+            label: Page title
+            type: string
+          - name: aboutHeading
+            label: About heading
+            type: string
+          - name: aboutBody
+            label: About the ministry
+            type: rich-text
+          - name: schoolNote
+            label: School name note
+            type: text
+            description: Shown in the placeholder box until the school name is ready to publish.
+          - name: faithNote
+            label: Link to the mother ministry statement
+            type: rich-text
+          - name: beliefHeading
+            label: What We Believe heading
+            type: string
+          - name: sections
+            label: Statement of faith
+            type: object
+            list: true
+            fields:
+              - name: heading
+                label: Section heading
+                type: string
+              - name: text
+                label: Section text
+                type: rich-text
+          - name: seoTitle
+            label: Name in the browser tab
+            type: string
+          - name: description
+            label: Short description for search
+            type: text
+
+      - name: founders
+        label: Our Founders
+        type: file
+        path: src/_data/founders.yml
+        operations:
+          delete: false
+        fields:
+          - name: title
+            label: Page title
+            type: string
+          - name: portrait
+            label: Photo of Bishop Silver and Vicky together
+            type: image
+            description: This photo sits alone at the top of the page.
+          - name: portraitAlt
+            label: Short description of that photo
+            type: string
+          - name: portraitCaption
+            label: Caption under that photo
+            type: string
+          - name: story
+            label: Their story
+            type: rich-text
+          - name: family
+            label: Family photos
+            type: object
+            list: true
+            description: These photos sit in one row, the same size. Keep Elizabeth in this row with the others.
+            fields:
+              - name: image
+                label: Photo
+                type: image
+              - name: caption
+                label: Caption
+                type: string
+              - name: alt
+                label: Short description of the photo
+                type: string
+              - name: crop
+                label: How to crop
+                type: select
+                options:
+                  values:
+                    - { value: pos-elizabeth, label: Tight on the face }
+                    - { value: pos-vicky, label: Show the upper part }
+                    - { value: pos-sons, label: Center the group }
+          - name: seoTitle
+            label: Name in the browser tab
+            type: string
+          - name: description
+            label: Short description for search
+            type: text
+
+      - name: churches-page
+        label: Our Churches introduction
+        type: file
+        path: src/_data/churchesPage.yml
+        operations:
+          delete: false
+        fields:
+          - name: title
+            label: Page title
+            type: string
+          - name: intro
+            label: Introduction
+            type: text
+          - name: serviceTimesNote
+            label: Service times note
+            type: text
+          - name: seoTitle
+            label: Name in the browser tab
+            type: string
+          - name: description
+            label: Short description for search
+            type: text
+
+      - name: churches
+        label: Church list
+        type: file
+        path: src/_data/churches.yml
+        list: true
+        operations:
+          delete: false
+        fields:
+          - name: region
+            label: Place heading
+            type: string
+            required: true
+            description: Churches with the same place heading are grouped together. Keep the same spelling.
+          - name: name
+            label: Church
+            type: string
+            required: true
+          - name: pastor
+            label: Pastor
+            type: string
+
+      - name: leadership
+        label: Leadership introduction
+        type: file
+        path: src/_data/leadership.yml
+        operations:
+          delete: false
+        fields:
+          - name: title
+            label: Page title
+            type: string
+          - name: intro
+            label: Introduction
+            type: text
+          - name: boardHeading
+            label: Board heading
+            type: string
+          - name: closing
+            label: Closing line
+            type: text
+          - name: photoNote
+            label: Photo note
+            type: text
+          - name: seoTitle
+            label: Name in the browser tab
+            type: string
+          - name: description
+            label: Short description for search
+            type: text
+
+      - name: board
+        label: Board members
+        type: file
+        path: src/_data/board.yml
+        list: true
+        operations:
+          delete: false
+        fields:
+          - name: name
+            label: Name
+            type: string
+            required: true
+          - name: role
+            label: Role
+            type: string
+          - name: link
+            label: Link to a page
+            type: string
+            description: Leave blank for most people. Bishop Eduardo Tubal Magno's link is /bishop-eduardo-tubal-magno.html.
+
+      - name: bishop
+        label: Bishop Eduardo Tubal Magno
+        type: file
+        path: src/_data/bishop.yml
+        operations:
+          delete: false
+        fields:
+          - name: title
+            label: Name
+            type: string
+          - name: role
+            label: Role line
+            type: string
+          - name: photo
+            label: Portrait
+            type: image
+            description: Leave empty until an approved photo is ready.
+          - name: photoNote
+            label: Note shown until a photo is added
+            type: text
+          - name: story
+            label: His story
+            type: rich-text
+          - name: seoTitle
+            label: Name in the browser tab
+            type: string
+          - name: description
+            label: Short description for search
+            type: text
+
+      - name: contact
+        label: Contact
+        type: file
+        path: src/_data/contact.yml
+        operations:
+          delete: false
+        fields:
+          - name: title
+            label: Page title
+            type: string
+          - name: philippinesHeading
+            label: Philippines heading
+            type: string
+          - name: philippinesName
+            label: Philippines ministry name
+            type: string
+          - name: address
+            label: Philippines mailing address
+            type: string
+            list: true
+            description: One line per row. This is the address on the Contact page.
+          - name: boardNote
+            label: Note about the board
+            type: text
+          - name: phonePlaceholder
+            label: Phone note
+            type: text
+          - name: officePlaceholder
+            label: Second address note
+            type: text
+          - name: usHeading
+            label: United States heading
+            type: string
+          - name: usName
+            label: United States ministry name
+            type: string
+          - name: usPlace
+            label: United States place line
+            type: string
+          - name: donateNote
+            label: Sentence after the giving link
+            type: text
+          - name: seoTitle
+            label: Name in the browser tab
+            type: string
+          - name: description
+            label: Short description for search
+            type: text
+
+      - name: give
+        label: Give
+        type: file
+        path: src/_data/give.yml
+        operations:
+          delete: false
+        fields:
+          - name: title
+            label: Page title
+            type: string
+          - name: intro
+            label: Opening paragraph
+            type: text
+          - name: taxNote
+            label: Tax note
+            type: text
+          - name: giveLabel
+            label: Words before the giving link
+            type: string
+          - name: cardNote
+            label: Note about PayPal and cards
+            type: text
+          - name: localNote
+            label: Philippines giving note
+            type: text
+          - name: thanks
+            label: Thank you line
+            type: string
+          - name: seoTitle
+            label: Name in the browser tab
+            type: string
+          - name: description
+            label: Short description for search
+            type: text
+
+      - name: extra-pages
+        label: Extra pages
+        type: collection
+        path: src/pages
+        filename: "{primary}.md"
+        exclude: ["pages.11tydata.js"]
+        fields:
+          - name: title
+            label: Page title
+            type: string
+            required: true
+          - name: menuLabel
+            label: Name in the menu
+            type: string
+            description: Leave blank to use the page title.
+          - name: slug
+            label: Web address
+            type: string
+            description: Lowercase letters and dashes only, such as youth-night. The page address will be /youth-night.html. Leave blank to use the title.
+          - name: showInMenu
+            label: Show in the menu
+            type: boolean
+            default: true
+          - name: menuOrder
+            label: Order among extra pages
+            type: number
+            default: 50
+            description: Lower numbers come first. These pages are added after the main menu.
+          - name: body
+            label: Page text
+            type: rich-text
+
+  - name: settings
+    label: Settings
+    type: group
+    items:
+      - name: menu
+        label: Menu
+        type: file
+        path: src/_data/menu.yml
+        list: true
+        operations:
+          delete: false
+        fields:
+          - name: label
+            label: Name in the menu
+            type: string
+            required: true
+          - name: url
+            label: Link
+            type: string
+            required: true
+            description: Use / for Home. Other pages look like /contact.html. A new extra page looks like /youth-night.html.
+          - name: highlight
+            label: Gold button
+            type: boolean
+            description: Turn this on for Give.
+
+      - name: site
+        label: Site settings
+        type: file
+        path: src/_data/site.yml
+        operations:
+          delete: false
+        fields:
+          - name: ministryName
+            label: Name in the header
+            type: string
+          - name: place
+            label: Place under the name
+            type: string
+          - name: legalName
+            label: Name in the footer
+            type: string
+          - name: sisterLine
+            label: Footer line about the sister ministry
+            type: string
+          - name: email
+            label: Ministry email
+            type: string
+          - name: phoneNote
+            label: Footer phone note
+            type: text
+          - name: usPhone
+            label: United States phone
+            type: string
+          - name: usEmail
+            label: United States email
+            type: string
+          - name: donateUrl
+            label: Give link
+            type: string
+            description: The full link, starting with https://. This is the button on the Give page.
+          - name: motherSite
+            label: Mother site link
+            type: string
+          - name: motherSiteLabel
+            label: Mother site words
+            type: string
+          - name: youtubeId
+            label: YouTube video ID
+            type: string
+            description: Only the ID, not the whole link. In a watch link it is the text after v=. Leave blank to show the placeholder.
+          - name: youtubeType
+            label: YouTube kind
+            type: select
+            options:
+              values:
+                - { value: video, label: One video }
+                - { value: playlist, label: A playlist }
+
+      - name: not-found
+        label: Page not found
+        type: file
+        path: src/_data/notFound.yml
+        operations:
+          delete: false
+        fields:
+          - name: title
+            label: Heading
+            type: string
+          - name: message
+            label: Message
+            type: text
+          - name: button
+            label: Button
+            type: string
+          - name: seoTitle
+            label: Name in the browser tab
+            type: string

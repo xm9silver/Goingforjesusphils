@@ -1,0 +1,51 @@
+---js
+{
+  layout: "layouts/base.njk",
+  permalink: "/index.html",
+  worship: true,
+  eleventyComputed: {
+    seoTitle: (data) => (data.home ? data.home.seoTitle : undefined),
+    title: (data) => (data.home ? data.home.title : undefined),
+    description: (data) => (data.home ? data.home.description : "")
+  }
+}
+---
+<main id="main" class="home-main">
+  <section class="hero">
+    <p class="sub">{{ home.kicker }}</p>
+    <h1>{{ home.title }}</h1>
+    <hr class="rule">
+    <p class="welcome">{{ home.welcome }}</p>
+    <div class="actions">
+      {% for button in home.heroButtons %}
+      <a class="btn btn-{{ button.style }}" href="{{ button.url }}">{{ button.label }}</a>
+      {% endfor %}
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <ul class="facts" aria-label="The work at a glance">
+        {% for stat in home.stats %}
+        <li><strong>{{ stat.value }}</strong><span>{{ stat.label }}</span></li>
+        {% endfor %}
+      </ul>
+      {{ home.story | markdown | safe }}
+      <aside class="gathering">
+        <p>{{ home.gathering | markdownInline | safe }}</p>
+      </aside>
+      <div class="actions link-row">
+        {% for button in home.lowerButtons %}
+        <a class="btn btn-{{ button.style }}" href="{{ button.url }}">{{ button.label }}</a>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  <section class="worship" id="worship" aria-labelledby="worship-heading">
+    <div class="wrap">
+      <h2 id="worship-heading">{{ home.worshipTitle }}</h2>
+      <p class="intro">{{ home.worshipIntro | markdownInline | safe }}</p>
+      <div class="player" id="worship-player"></div>
+      <p class="worship-listen"><a class="btn btn-gold" id="worship-listen" href="#worship">Listen on YouTube</a></p>
+    </div>
+  </section>
+</main>

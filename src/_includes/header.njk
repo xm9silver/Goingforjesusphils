@@ -1,0 +1,18 @@
+<header class="site-header">
+  <a class="brand" href="/">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-text">
+      <span class="name">{{ site.ministryName }}</span>
+      <span class="place">{{ site.place }}</span>
+    </span>
+  </a>
+  <input class="nav-toggle" type="checkbox" id="nav-toggle">
+  <label class="nav-button" for="nav-toggle"><span class="sr-only">Menu</span><span class="bars" aria-hidden="true"></span></label>
+  <nav class="site-nav" aria-label="Main">
+    {% set menuItems = menu | menuWithPages(collections.extraPages) %}
+    {% for item in menuItems %}
+    {% set active = page.url == item.url or (item.url == "/" and page.url == "/index.html") %}
+    <a href="{{ item.url }}"{% if item.highlight %} class="nav-give"{% endif %}{% if active %} aria-current="page"{% endif %}>{{ item.label }}</a>
+    {% endfor %}
+  </nav>
+</header>

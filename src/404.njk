@@ -1,0 +1,21 @@
+---js
+{
+  layout: "layouts/base.njk",
+  permalink: "/404.html",
+  noindex: true,
+  eleventyExcludeFromCollections: true,
+  eleventyComputed: {
+    seoTitle: (data) => (data.notFound ? data.notFound.seoTitle : undefined),
+    title: (data) => (data.notFound ? data.notFound.title : undefined)
+  }
+}
+---
+<main id="main">
+  <div class="page-hero">
+    <h1>{{ notFound.title }}</h1>
+  </div>
+  <div class="wrap">
+    <p>{{ notFound.message }}</p>
+    <p><a class="btn btn-dark" href="/">{{ notFound.button }}</a></p>
+  </div>
+</main>

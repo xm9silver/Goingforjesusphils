@@ -1,0 +1,30 @@
+---js
+{
+  layout: "layouts/base.njk",
+  permalink: "/give.html",
+  eleventyComputed: {
+    seoTitle: (data) => (data.give ? data.give.seoTitle : undefined),
+    title: (data) => (data.give ? data.give.title : undefined),
+    description: (data) => (data.give ? data.give.description : "")
+  }
+}
+---
+<main id="main">
+  <div class="page-hero">
+    <h1>{{ give.title }}</h1>
+  </div>
+  <div class="wrap">
+    <p>{{ give.intro }}</p>
+    <p>{{ give.taxNote }}</p>
+    <div class="give-panel">
+      <p><strong>{{ give.giveLabel }}:</strong> <a href="{{ site.donateUrl }}">{{ site.donateUrl | replace("https://", "") }}</a></p>
+      <p>{{ give.cardNote }}</p>
+      <p><a class="btn btn-gold" href="{{ site.donateUrl }}">Give at {{ site.donateUrl | replace("https://", "") }}</a></p>
+    </div>
+    <p>If you have a question about a gift, please write to <a href="mailto:{{ site.email }}">{{ site.email }}</a>, or contact the U.S. ministry at <a href="tel:{{ site.usPhone | tel }}">{{ site.usPhone }}</a> or <a href="mailto:{{ site.usEmail }}">{{ site.usEmail }}</a>.</p>
+    <div class="placeholder" role="note">
+      <p><span class="tag">Placeholder</span> {{ give.localNote }}</p>
+    </div>
+    <p>{{ give.thanks }}</p>
+  </div>
+</main>

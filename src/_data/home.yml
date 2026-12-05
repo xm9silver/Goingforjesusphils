@@ -1,0 +1,44 @@
+seoTitle: Home
+description: Going for Jesus Ministries in the Philippines is the family of churches and ministry work of Going for Jesus World Ministries Church, Inc., a sister ministry of Going for Jesus Ministries in Lavon, Texas, U.S.A.
+kicker: Philippines
+title: Going for Jesus Ministries
+welcome: Welcome. Going for Jesus Ministries in the Philippines is the family of churches and ministry work of Going for Jesus World Ministries Church, Inc. We are a sister ministry of Going for Jesus Ministries in Lavon, Texas, U.S.A.
+stats:
+  - value: "12"
+    label: churches
+  - value: About 650
+    label: people
+  - value: "2010"
+    label: founded
+story: |
+  Going for Jesus Ministries was founded in 2010 by Bishop Silver Moreno and Vicky P. Moreno. [Meet our founders](/our-founders.html).
+
+  In the Philippines the work is led locally by [Bishop Eduardo Tubal Magno](/bishop-eduardo-tubal-magno.html), President of the Board of the Philippine chapter.
+
+  We have **12 churches**, mostly in and around Ozamiz City, and also in Iligan, Clarin, Kolambugan, Cagayan de Oro, and Caloocan, serving about **650 people** in all. The ministry also supports a school and maintains a church office.
+gathering: "**Coming together:** the churches gather for the annual pastors' meeting on December 21-22, 2026, in Tipan, Ozamiz City."
+heroButtons:
+  - label: Our churches
+    url: /our-churches.html
+    style: light
+  - label: Give
+    url: /give.html
+    style: gold
+  - label: Contact us
+    url: /contact.html
+    style: ghost
+lowerButtons:
+  - label: What we believe
+    url: /what-we-believe.html
+    style: dark
+  - label: Our churches
+    url: /our-churches.html
+    style: dark
+  - label: Give
+    url: /give.html
+    style: dark
+  - label: Contact us
+    url: /contact.html
+    style: dark
+worshipTitle: Worship & Praise
+worshipIntro: Play and listen to worship, the same video shared on [goingforjesus.com](https://goingforjesus.com/).

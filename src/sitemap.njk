@@ -1,0 +1,16 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://goingforjesusphils.com/</loc></url>
+{% for item in menu %}
+  {% if item.url != "/" %}
+  <url><loc>https://goingforjesusphils.com{{ item.url }}</loc></url>
+  {% endif %}
+{% endfor %}
+{% for page in collections.extraPages %}
+  <url><loc>https://goingforjesusphils.com{{ page.url }}</loc></url>
+{% endfor %}
+</urlset>

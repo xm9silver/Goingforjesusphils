@@ -1,0 +1,29 @@
+---js
+{
+  layout: "layouts/base.njk",
+  permalink: "/leadership.html",
+  eleventyComputed: {
+    seoTitle: (data) => (data.leadership ? data.leadership.seoTitle : undefined),
+    title: (data) => (data.leadership ? data.leadership.title : undefined),
+    description: (data) => (data.leadership ? data.leadership.description : "")
+  }
+}
+---
+<main id="main">
+  <div class="page-hero">
+    <h1>{{ leadership.title }}</h1>
+  </div>
+  <div class="wrap">
+    <p>{{ leadership.intro }}</p>
+    <h2>{{ leadership.boardHeading }}</h2>
+    <ul class="board">
+      {% for person in board %}
+      <li><strong>{% if person.link %}<a href="{{ person.link }}">{{ person.name }}</a>{% else %}{{ person.name }}{% endif %}</strong>, <span class="role">{{ person.role }}</span></li>
+      {% endfor %}
+    </ul>
+    <p>{{ leadership.closing }}</p>
+    <div class="placeholder" role="note">
+      <p><span class="tag">Placeholder</span> {{ leadership.photoNote }}</p>
+    </div>
+  </div>
+</main>

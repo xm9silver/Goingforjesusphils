@@ -1,0 +1,24 @@
+- label: Home
+  url: /
+  highlight: false
+- label: About & What We Believe
+  url: /what-we-believe.html
+  highlight: false
+- label: Our Founders
+  url: /our-founders.html
+  highlight: false
+- label: Our Churches
+  url: /our-churches.html
+  highlight: false
+- label: Leadership
+  url: /leadership.html
+  highlight: false
+- label: Bishop Eduardo Tubal Magno's Story
+  url: /bishop-eduardo-tubal-magno.html
+  highlight: false
+- label: Contact
+  url: /contact.html
+  highlight: false
+- label: Give
+  url: /give.html
+  highlight: true
